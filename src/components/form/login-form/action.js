@@ -1,6 +1,8 @@
 "use server"
 
 import * as z from "zod"
+import { cookies } from "next/headers"
+import { redirect } from "next/navigation"
 
 const loginSchema = z.object({
     username: z.string().min(4, "Du skal udfylde brugernavn"),
@@ -36,7 +38,7 @@ export default async function LoginAction(prevState, formData) {
             username,
             password,
             errors: {
-                formError: "Brugernavn eller adganskode er forkert"
+                formError: "Brugernavn eller adganskode er ikke korrekt"
             }
         }
     }
@@ -50,9 +52,6 @@ export default async function LoginAction(prevState, formData) {
         sameSite: "strict"
     })
 
-    return {
-        name: "",
-        password: "",
-        errors: undefined
-    }
+    redirect("/admin")
+
 }
