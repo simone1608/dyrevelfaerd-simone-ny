@@ -1,0 +1,75 @@
+.emergency-banner {
+    display: flex;
+    width: 93%;
+    height: 300px;
+    background-color: var(--color-dark-green);
+    color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 30px 45px;
+}
+
+.emergency-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+
+    h2 {
+        font-size: 46px;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+}
+
+.emergency-image {
+    flex: 1;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        padding-left: 100px;
+    }
+}
+
+@media (max-width: 700px) {
+    .emergency-banner {
+        flex-direction: column;
+        width: auto;
+        height: auto;
+        margin: 25px 5px;
+    }
+
+    .emergency-text {
+        padding: 25px 20px;
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+    }
+
+    .emergency-image {
+        width: 100%;
+        height: 200px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            padding-left: 0;
+        }
+    }
+}
